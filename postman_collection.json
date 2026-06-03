@@ -1,0 +1,171 @@
+{
+  "info": {
+    "name": "AI Microservices Platform",
+    "description": "Collection for the AI-Powered Golang Microservices Platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "http://localhost:8080/users", "host": ["http://localhost"], "port": "8080", "path": ["users"]},
+            "body": {"mode": "raw", "raw": "{\"name\": \"John Doe\", \"email\": \"john@example.com\"}"}
+          }
+        },
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/users", "host": ["http://localhost"], "port": "8080", "path": ["users"]}
+          }
+        },
+        {
+          "name": "Get User by ID",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/users/{{userId}}", "host": ["http://localhost"], "port": "8080", "path": ["users", "{{userId}}"]}
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "http://localhost:8080/users/{{userId}}", "host": ["http://localhost"], "port": "8080", "path": ["users", "{{userId}}"]},
+            "body": {"mode": "raw", "raw": "{\"name\": \"Jane Doe\", \"email\": \"jane@example.com\"}"}
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "url": {"raw": "http://localhost:8080/users/{{userId}}", "host": ["http://localhost"], "port": "8080", "path": ["users", "{{userId}}"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "http://localhost:8080/products", "host": ["http://localhost"], "port": "8080", "path": ["products"]},
+            "body": {"mode": "raw", "raw": "{\"name\": \"Laptop\", \"description\": \"Gaming Laptop\", \"price\": 999.99}"}
+          }
+        },
+        {
+          "name": "List Products",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/products", "host": ["http://localhost"], "port": "8080", "path": ["products"]}
+          }
+        },
+        {
+          "name": "Get Product by ID",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/products/{{productId}}", "host": ["http://localhost"], "port": "8080", "path": ["products", "{{productId}}"]}
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "http://localhost:8080/products/{{productId}}", "host": ["http://localhost"], "port": "8080", "path": ["products", "{{productId}}"]},
+            "body": {"mode": "raw", "raw": "{\"name\": \"Desktop\", \"description\": \"Workstation\", \"price\": 1499.99}"}
+          }
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "url": {"raw": "http://localhost:8080/products/{{productId}}", "host": ["http://localhost"], "port": "8080", "path": ["products", "{{productId}}"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "Send Notification",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "http://localhost:8080/notifications", "host": ["http://localhost"], "port": "8080", "path": ["notifications"]},
+            "body": {"mode": "raw", "raw": "{\"recipient\": \"user@example.com\", \"subject\": \"Welcome!\", \"message\": \"Hello from the platform\"}"}
+          }
+        },
+        {
+          "name": "List Notifications",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/notifications", "host": ["http://localhost"], "port": "8080", "path": ["notifications"]}
+          }
+        },
+        {
+          "name": "Get Notification by ID",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/notifications/{{notificationId}}", "host": ["http://localhost"], "port": "8080", "path": ["notifications", "{{notificationId}}"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "MCP Server",
+      "item": [
+        {
+          "name": "List Tools",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "http://localhost:8090/mcp", "host": ["http://localhost"], "port": "8090", "path": ["mcp"]},
+            "body": {"mode": "raw", "raw": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"list_tools\", \"params\": {}}"}
+          }
+        },
+        {
+          "name": "Call Tool - Create User",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "http://localhost:8090/mcp", "host": ["http://localhost"], "port": "8090", "path": ["mcp"]},
+            "body": {"mode": "raw", "raw": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"call_tool\", \"params\": {\"name\": \"create_user\", \"arguments\": {\"name\": \"John Doe\", \"email\": \"john@example.com\"}}}"}
+          }
+        },
+        {
+          "name": "Call Tool - List Products",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "http://localhost:8090/mcp", "host": ["http://localhost"], "port": "8090", "path": ["mcp"]},
+            "body": {"mode": "raw", "raw": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"call_tool\", \"params\": {\"name\": \"list_products\", \"arguments\": {}}}"}
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI Agent",
+      "item": [
+        {
+          "name": "Chat with AI Agent",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "http://localhost:8091/chat", "host": ["http://localhost"], "port": "8091", "path": ["chat"]},
+            "body": {"mode": "raw", "raw": "{\"message\": \"Create a user named John\", \"session_id\": \"test-session\"}"}
+          }
+        }
+      ]
+    }
+  ]
+}

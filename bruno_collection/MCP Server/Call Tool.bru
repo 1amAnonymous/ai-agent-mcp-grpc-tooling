@@ -1,0 +1,29 @@
+meta {
+  name: Call Tool
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8090/mcp
+  body: json
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "call_tool",
+    "params": {
+      "name": "create_user",
+      "arguments": {
+        "name": "John Doe",
+        "email": "john@example.com"
+      }
+    }
+  }
+}

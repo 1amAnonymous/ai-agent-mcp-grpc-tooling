@@ -1,0 +1,21 @@
+meta {
+  name: Chat with AI Agent
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8091/chat
+  body: json
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "message": "Create a user named John with email john@example.com",
+    "session_id": "test-session"
+  }
+}

@@ -1,0 +1,23 @@
+meta {
+  name: List Tools
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8090/mcp
+  body: json
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "list_tools",
+    "params": {}
+  }
+}

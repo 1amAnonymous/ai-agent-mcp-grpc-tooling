@@ -1,0 +1,11 @@
+go 1.26
+
+use (
+	./shared
+	./services/api-gateway
+	./services/user-service
+	./services/product-service
+	./services/notification-service
+	./services/mcp-server
+	./services/ai-agent
+)
